@@ -1,0 +1,24 @@
+name: hisaab_kitaab
+description: "Hisaab Kitaab: household expense manager. Income, expenses, savings and deductions, month by month, fully offline."
+publish_to: 'none'
+version: 7.2.0+9
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.3.0
+  image_picker: ^1.1.0
+  file_picker: ^8.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon_master.png

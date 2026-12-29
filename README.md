@@ -1,102 +1,133 @@
 <div align="center">
-  <img src="icon_master.png" alt="Hisaab Kitaab app icon" width="86" />
+  <img src="assets/icon_master.png" alt="Hisaab Kitaab app icon" width="86" />
 
   # Hisaab Kitaab
-
-  **A simple, private way to manage everyday finances.**
-
-  Track income, expenses and savings, all on your Android device.
-
-  <img src="https://img.shields.io/badge/Android-7.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 7.0+" />
-  <img src="https://img.shields.io/badge/Release-v6.0-116149?style=flat-square" alt="Version 6.0" />
-  <img src="https://img.shields.io/badge/Offline-Ready-116149?style=flat-square" alt="Offline ready" />
-  <img src="https://img.shields.io/badge/License-MIT-4B5563?style=flat-square" alt="MIT license" />
 </div>
 
----
+A household expense manager for Android, built with Flutter. Track income,
+expenses, savings and deductions month by month, completely offline, with
+all data stored only on your own phone. No account, no ads, no tracking.
 
-## App Preview
+**Developed by Muhammad Saad Jadoon**
 
-<div align="center">
-  <img src="screenshots/dashboard.jpg" alt="Hisaab Kitaab dashboard" width="205" />
-  &nbsp;
-  <img src="screenshots/reports.jpg" alt="Monthly reports and charts" width="205" />
-  &nbsp;
-  <img src="screenshots/calendar.jpg" alt="Transaction calendar" width="205" />
-  &nbsp;
-  <img src="screenshots/menu-drawer.jpg" alt="App navigation menu" width="205" />
-  <p><sub>Dashboard &nbsp;·&nbsp; Reports &nbsp;·&nbsp; Calendar &nbsp;·&nbsp; Navigation</sub></p>
-</div>
+## Features
 
-## About
+- **Premium dashboard**: personal greeting, dark-green balance panel with a
+  month-health status (Healthy month / On track / Watch spending / Needs
+  attention), month tabs, money overview cards and monthly snapshot metrics
+  (largest category, daily average, savings rate, month progress).
+- **Five-tab bottom navigation**: Home, Calendar, Records, Reports, Savings,
+  with a Material 3 indicator pill, plus a right-side drawer for
+  Transactions, Table View, Monthly Records, Profile, Settings and About.
+- **Entries**: income, expense, savings (with destination: bank account,
+  committee, cash at home, mobile wallet) and deductions with a reason.
+  Full-page editor, labelled Edit/Delete on every entry, in-app delete
+  confirmation, success popup after saving.
+- **Records**: grouped by date with per-day totals, search, type filter and
+  category filter; monthly records with a per-month detail page; table view.
+- **Calendar**: month grid with per-day income/expense amounts and the
+  selected day's entries.
+- **Reports**: category doughnut chart with legend, weekly spending bars,
+  savings rate and daily average.
+- **Savings**: total saved, savings goal with progress, totals by
+  destination.
+- **Month-end summary**: when a new month starts, the previous month's
+  summary appears via the bell in the header and a local notification.
+- **Profile**: name, role, mobile, email, family members, city and a
+  profile photo.
+- **Settings**: currency, date format, week start, privacy mode (hide
+  amounts), calendar amounts, delete confirmation, dark mode, month-end
+  notifications.
+- **Exports & backup**: monthly statement as PDF, real Excel (.xlsx) and
+  CSV; full JSON backup export and import. Exports are saved to the
+  Downloads folder (with a share fallback).
+- **Data migration**: updating over the previous (v6) app keeps every
+  record: on first launch the app imports the old app's stored data
+  automatically, and JSON backups from the old app import unchanged.
 
-**Hisaab Kitaab** is an offline Android personal and household finance manager. Record daily transactions, see your monthly balance, explore spending reports and export your records,  without creating an account.
+## Tech stack
 
-### Highlights
+- Flutter 3.38.10 (stable) / Dart 3.10.9
+- Android: minSdk 24, targetSdk 36, compileSdk 36
+- Gradle 8.14, Android Gradle Plugin 8.11.1, Kotlin 2.2.20, JDK 17
+- Packages: `shared_preferences`, `image_picker`, `file_picker`
+  (charts, PDF and Excel writers are implemented in-app, no extra packages)
 
-- **Daily tracking:** Income, expenses, savings and deductions.
-- **At-a-glance dashboard:** Balance, monthly totals and recent activity.
-- **Calendar & reports:** Review transactions by date, category and month.
-- **Data portability:** Export PDF, Excel and CSV; backup and restore with JSON.
-- **Offline by design:** Records are stored on-device, with no account required.
+## Getting started
 
-## Download & Install
-
-Download the included **[Hisaab Kitaab v6.0 APK](release/HisaabKitaab-v6.0.apk)** (Android 7.0 or newer), or install it using Android Debug Bridge:
-
-```bash
-adb install -r release/HisaabKitaab-v6.0.apk
-```
-
-> **Before updating:** Back up your records. Android only allows in-place updates when the signing certificate matches the installed app.
-
-## Build From Source
-
-**Requirements:** JDK 17, Android SDK Platform 34, Build-Tools 34.0.0, Bash and `zip`. The project uses a command-line build script, **not Gradle**.
-
-```bash
-# Install SDK packages (after installing Android SDK command-line tools)
-sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools"
-
-# Point to your local SDK installation
-export ANDROID_SDK_ROOT="$HOME/Android/Sdk"
-
-# Run from the project root
-chmod +x build.sh
-./build.sh
-
-# Output: dist/HisaabKitaab.apk
-The prebuilt APK shipped in this repository is `release/HisaabKitaab-v6.0.apk` (same v6.0 build).
-```
-
-On Windows, use Git Bash or WSL with a compatible SDK installation. The build script asks for a keystore password when needed; if no keystore exists, it creates one. **Never commit signing keys or passwords.** A newly generated key cannot update the supplied APK in place.
-
-To check the supplied APK and its matching source asset:
+Prerequisites: Flutter SDK (stable), Android SDK, JDK 17.
 
 ```bash
-python3 scripts/verify_release.py
+# 1. Get dependencies
+flutter pub get
+
+# 2. Run on a connected device or emulator (debug)
+flutter run
+
+# 3. Static analysis and tests
+flutter analyze
+flutter test
+
+# 4. Build a release APK
+flutter build apk --release
+# Output: build/app/outputs/flutter-apk/app-release.apk
+
+# 5. Build an Android App Bundle (for Google Play)
+flutter build appbundle --release
+# Output: build/app/outputs/bundle/release/app-release.aab
 ```
 
-The supplied APK passed the included archive/source consistency checks. A fresh rebuild and real-device test were **not** performed in this environment; see [verification details](docs/VERIFICATION.md).
+A ready-to-install signed release APK (version 7.2.0) is available on the
+[Releases page](https://github.com/muhammadsaadjadoon/HisaabKitaab/releases).
+Install it over the previous version of the app, do not uninstall first, so
+your existing records are kept.
 
-## Manual QA checklist
-Before a release, run these checks on a real Android device:
-- [ ] Install the APK and open the dashboard
-- [ ] Add one income, one expense and one saving entry, and check the totals
-- [ ] Open Calendar, Reports and Monthly Records
-- [ ] Export PDF, Excel and CSV, and back up / restore JSON
-- [ ] Check back navigation, dark mode and settings
+## Release signing
 
-## Tech Stack
+Release builds are signed with the developer's own keystore, which is
+**never** committed to this repository. To build a signed release yourself:
 
-**Java · Android WebView · HTML · CSS · JavaScript · Android SDK**
+1. Create `android/key.properties` (it is git-ignored):
 
-The native Java activity hosts the bundled offline interface in `app/src/main/assets/index.html`. Transaction data is held locally using WebView storage and Android preferences.
+   ```properties
+   storePassword=<your keystore password>
+   keyPassword=<your key password>
+   keyAlias=<your key alias>
+   storeFile=<absolute path to your .jks keystore file>
+   ```
+
+2. Run `flutter build apk --release`.
+
+Without `android/key.properties`, release builds fall back to the debug
+signing key so the project still builds for testing. Never commit your
+keystore (`.jks`) or `key.properties` to GitHub: anyone with them could
+publish updates as you.
+
+## Project structure
+
+```
+lib/
+  main.dart      App shell, header, drawer, bottom navigation, dashboard
+  screens.dart   Calendar, Records, Table, Monthly Records, Reports,
+                 Savings, Profile, Settings, About, entry editor, onboarding
+  ui.dart        Design system (dark-green theme) and shared widgets
+  data.dart      Data model, storage, old-app data migration
+  exports.dart   CSV / Excel (.xlsx) / PDF / JSON export writers
+test/
+  data_test.dart Backup-format parsing, round-trip and export tests
+assets/
+  icon_master.png  App icon master artwork
+android/         Android project (applicationId com.saadjadoon.gharhisab)
+screenshots/     App screenshots
+```
+
+## Data & privacy
+
+Hisaab Kitaab is fully offline. Entries, profile and settings are stored
+only in the app's private storage on the device. Nothing is uploaded
+anywhere; the only way data leaves the phone is when you export a backup,
+PDF, Excel or CSV file yourself.
 
 ## License
 
-Released under the [MIT License](LICENSE).
-
-<div align="center">
-  <sub>Created by <strong>Muhammad Saad Jadoon</strong></sub>
-</div>
+MIT License: see [LICENSE](LICENSE). © Muhammad Saad Jadoon
