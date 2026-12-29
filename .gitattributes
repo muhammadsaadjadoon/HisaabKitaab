@@ -1,0 +1,3 @@
+# Language detection: this is a Flutter (Dart) project.
+*.dart linguist-language=Dart
+android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java linguist-generated=true
