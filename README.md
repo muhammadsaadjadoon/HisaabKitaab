@@ -131,4 +131,4 @@ PDF, Excel or CSV file yourself.
 
 ## License
 
-MIT License: see [LICENSE](LICENSE). © Muhammad Saad Jadoon
+© 2026 Muhammad Saad Jadoon. All rights reserved. This project is not open source. No part of it may be copied, modified, distributed or used without prior written permission.
