@@ -356,7 +356,7 @@ class _RecordsPageState extends State<RecordsPage> {
                     ],
                     DropdownButton<String>(
                       // Guard against a filter whose category no longer
-                      // exists (e.g. after Delete All) — that would throw.
+                      // exists (e.g. after Delete All): that would throw.
                       value: categories.contains(categoryFilter)
                           ? categoryFilter
                           : '',
@@ -381,7 +381,7 @@ class _RecordsPageState extends State<RecordsPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SectionTitle(
-                      'Transactions — ${monthLabel(c.viewMonth)}',
+                      'Transactions: ${monthLabel(c.viewMonth)}',
                       action: Text(
                         'Net ${c.money(s.balance)}',
                         style: const TextStyle(
@@ -662,7 +662,7 @@ class MonthDetailPage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '${monthLabel(mk)} — Record',
+            '${monthLabel(mk)}: Record',
             style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 16),
@@ -875,7 +875,7 @@ class ReportsPage extends StatelessWidget {
                         'Highest Expense',
                         top == null
                             ? '-'
-                            : '${top.key} — ${c.money(top.value)}',
+                            : '${top.key}: ${c.money(top.value)}',
                       ),
                       KeyValueRow('Total Entries', '${c.db.txOf(mk).length}'),
                     ],
@@ -1202,7 +1202,7 @@ class _SavingsPageState extends State<SavingsPage> {
                   if (where.isEmpty)
                     const EmptyState(
                       'No savings yet.',
-                      'Add a saving and choose where it is kept — bank, committee, cash at home or wallet.',
+                      'Add a saving and choose where it is kept: bank, committee, cash at home or wallet.',
                       icon: Icons.savings_outlined,
                     )
                   else
@@ -1725,7 +1725,7 @@ class _HeroStat extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-// Settings (exports, backup, preferences — no budget/income fields)
+// Settings (exports, backup, preferences: no budget/income fields)
 // ---------------------------------------------------------------------------
 
 class SettingsPage extends StatelessWidget {
@@ -1966,7 +1966,7 @@ class SettingsPage extends StatelessWidget {
                 _switchTile(
                   context,
                   icon: Icons.visibility_off_outlined,
-                  title: 'Privacy — hide amounts',
+                  title: 'Privacy: hide amounts',
                   subtitle: 'Show •••• instead of figures across the app',
                   value: c.db.hideAmounts,
                   onChanged: (v) async {
@@ -2364,7 +2364,7 @@ class AboutPage extends StatelessWidget {
       (
         Icons.savings_outlined,
         'Savings tracking',
-        'Bank, committee, cash at home or wallet — with a goal to aim for.',
+        'Bank, committee, cash at home or wallet, with a goal to aim for.',
       ),
       (
         Icons.ios_share_outlined,
@@ -2452,7 +2452,7 @@ class AboutPage extends StatelessWidget {
             child: SectionCard(
               child: const Text(
                 'Hisaab Kitaab keeps your whole household\'s money in one '
-                'place — income, expenses, savings and deductions, month by '
+                'place: income, expenses, savings and deductions, month by '
                 'month. Everything works offline and your records stay on '
                 'your own phone. Export any month as PDF, Excel or CSV, and '
                 'keep a JSON backup so your history is always safe.',
@@ -2588,7 +2588,7 @@ class _EditorPageState extends State<EditorPage> {
     _note = TextEditingController(text: e?.note ?? '');
     _reason = TextEditingController(text: e?.reason ?? '');
     // Keep an existing entry's category/method exactly as stored, even if
-    // it came from an older version and is not in today's lists — editing
+    // it came from an older version and is not in today's lists, so editing
     // must never silently re-categorise a record.
     category = (e?.category ?? '').isEmpty
         ? kCategories[type]!.first[1]
@@ -2787,7 +2787,7 @@ class _EditorPageState extends State<EditorPage> {
     await showSuccessDialog(
       rootContext,
       wasEdit ? 'Entry Updated' : 'Saved Successfully',
-      '${typeLabel(type)} of ${widget.c.money(amount)} — ${title.isEmpty ? category : title} '
+      '${typeLabel(type)} of ${widget.c.money(amount)}: ${title.isEmpty ? category : title} '
       '(${widget.c.fmtDate(date)})',
     );
   }
@@ -2804,7 +2804,7 @@ class _EditorPageState extends State<EditorPage> {
       'expense': 'Every expense is added to Total Expense automatically',
       'income': 'Tell us how this income was received',
       'saving':
-          'Choose where this saving is kept — bank, committee, cash or wallet',
+          'Choose where this saving is kept: bank, committee, cash or wallet',
       'deduction': 'The reason for the deduction is required',
     };
     return ListView(
@@ -3108,7 +3108,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
               ),
               const SizedBox(height: 6),
               const Text(
-                'Your household\'s complete hisaab —\nincome, expenses and savings, month by month.',
+                'Your household\'s complete hisaab:\nincome, expenses and savings, month by month.',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Colors.white70, fontSize: 15),
               ),

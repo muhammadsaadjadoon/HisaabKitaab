@@ -107,7 +107,7 @@ void main() {
     // Go to Records tab, open the editor, back → Records.
     await tester.tap(find.text('Records'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Transactions —'), findsOneWidget);
+    expect(find.textContaining('Transactions :'), findsOneWidget);
     await tester.tap(find.text('Add Entry'));
     await tester.pumpAndSettle();
     expect(find.text('Add Expense'), findsOneWidget);
@@ -119,7 +119,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Save Entry'), findsOneWidget);
     await systemBack(tester);
-    expect(find.textContaining('Transactions —'), findsOneWidget);
+    expect(find.textContaining('Transactions :'), findsOneWidget);
 
     // Back from Records tab → Home.
     await systemBack(tester);

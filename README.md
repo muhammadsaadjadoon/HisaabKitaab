@@ -115,6 +115,7 @@ lib/
   exports.dart   CSV / Excel (.xlsx) / PDF / JSON export writers
 test/
   data_test.dart Backup-format parsing, round-trip and export tests
+  nav_test.dart  Navigation history and back-button behaviour tests
 assets/
   icon_master.png  App icon master artwork
 android/         Android project (applicationId com.saadjadoon.gharhisab)

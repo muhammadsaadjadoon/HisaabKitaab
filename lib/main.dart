@@ -71,7 +71,7 @@ class _HisaabKitaabAppState extends State<HisaabKitaabApp> {
         final s = db.sums(prev);
         c.monthBanner =
             'A new month has started. Your ${monthLabel(prev)} summary is '
-            'ready — Expenses ${c.money(s.expense)}, Savings ${c.money(s.saving)}.';
+            'ready: Expenses ${c.money(s.expense)}, Savings ${c.money(s.saving)}.';
         if (db.notifyEnabled) {
           await NativeBridge.notify(
             '${monthLabel(prev)} summary is ready',
@@ -187,7 +187,7 @@ class _ShellState extends State<Shell> implements Nav {
   /// Real navigation history. Every sub-page (Settings, About, Profile,
   /// Table, Monthly Records, month detail, entry editor) is pushed onto
   /// this stack, so the system back button and the swipe/predictive back
-  /// gesture always return to the page the user actually came from —
+  /// gesture always return to the page the user actually came from:
   /// e.g. About → Settings, Settings → the section it was opened from,
   /// editor → its origin section. Bottom-tab pages are roots: selecting
   /// one resets the stack, Back from a non-Home tab goes to Home, and
@@ -287,7 +287,7 @@ class _ShellState extends State<Shell> implements Nav {
         : 0;
     if (c.db.notifyEnabled) {
       await NativeBridge.notify(
-        '${monthLabel(mk)} — Hisaab Kitaab',
+        '${monthLabel(mk)}: Hisaab Kitaab',
         'Expenses ${c.money(s.expense)} • Income ${c.money(s.income)} '
             '• Savings ${c.money(s.saving)} • Balance ${c.money(s.balance)}',
       );
@@ -297,7 +297,7 @@ class _ShellState extends State<Shell> implements Nav {
       context: context,
       builder: (context) => AlertDialog(
         title: Text(
-          'Month Summary — ${monthLabel(mk)}',
+          'Month Summary: ${monthLabel(mk)}',
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
         ),
         content: SingleChildScrollView(
@@ -844,7 +844,7 @@ class _Drawer extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-// Dashboard — premium home
+// Dashboard: premium home
 // ---------------------------------------------------------------------------
 
 class DashboardPage extends StatelessWidget {
